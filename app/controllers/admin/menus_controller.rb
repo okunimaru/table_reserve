@@ -38,7 +38,7 @@ class Admin::MenusController < ApplicationController
 
   def destroy
     @menu = Menu.find(params[:id])
-    @menu.destroty
+    @menu.destroy
     redirect_to admin_menus_path, notice: "メニューを削除しました"
   end
 
