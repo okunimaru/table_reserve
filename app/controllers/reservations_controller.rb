@@ -24,7 +24,8 @@ class ReservationsController < ApplicationController
   end
 
   def show
-    @reservation = Reservation.find(params[:id])
+    @reservation = Reservation.find_by(id: params[:id], user: current_user)
+    redirect_to reservations_path, alert: "予約が見つかりません" unless @reservation
   end
 
   private
