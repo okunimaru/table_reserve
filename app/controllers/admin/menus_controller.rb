@@ -1,10 +1,12 @@
 class Admin::MenusController < ApplicationController
+  before_action :require_admin
+  before_action :set_menu, only: [:show, :edit, :update, :destroy]
+
   def index
     @menus = Menu.all
   end
 
   def show
-    @menu = Menu.find(params[:id])
   end
 
   def new
@@ -22,27 +24,26 @@ class Admin::MenusController < ApplicationController
   end
 
   def edit
-    @menu = Menu.find(params[:id])
   end
 
   def update
-    @menu = Menu.find(params[:id])
-
     if @menu.update(menu_params)
       redirect_to admin_menus_path, notice: "メニューを更新しました"
     else
       render :edit, status: :unprocessable_entity
-
     end
   end
 
   def destroy
-    @menu = Menu.find(params[:id])
     @menu.destroy
     redirect_to admin_menus_path, notice: "メニューを削除しました"
   end
 
   private
+
+  def set_menu
+    @menu = Menu.find(params[:id])
+  end
 
   def menu_params
     params.require(:menu).permit(:name, :description, :price)
