@@ -1,27 +1,48 @@
-<h1>予約詳細（管理）</h1>
-
-<p>お客様名: <%= @reservation.user.name %></p>
-<p>日付: <%= @reservation.date %></p>
-<p>時間: <%= @reservation.time.strftime("%H:%M") %></p>
-<p>フロア: <%= @reservation.floor.name %></p>
-<p>人数: <%= @reservation.number_of_people %>名</p>
-<p>ステータス: <%= @reservation.status %></p>
-
-<% if @reservation.menus.any? %>
-  <h2>事前オーダー</h2>
-  <ul>
-    <% @reservation.reservation_menus.each do |rm| %>
-      <li><%= rm.menu.name %> × <%= rm.quantity %>個</li>
-    <% end %>
-  </ul>
-<% end %>
-
-<h2>ステータス変更</h2>
-<%= form_with model: [:admin, @reservation], method: :patch do |f| %>
-  <div>
-    <%= f.select :status, [["承認", "approved"], ["却下", "rejected"], ["保留", "pending"]] %>
+<div class="col-md-7 mx-auto">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 fw-bold" style="color: #5c4033;">📄 予約詳細</h1>
+    <%= link_to "一覧に戻る", admin_reservations_path, class: "btn btn-outline-secondary" %>
   </div>
-  <%= f.submit "更新する" %>
-<% end %>
 
-<%= link_to "予約一覧に戻る", admin_reservations_path %>
+  <div class="bg-white rounded-4 shadow p-4 mb-4">
+    <div class="card border-0" style="border-left: 4px solid #5c4033 !important; background-color: #fdf8f4;">
+      <div class="card-body">
+        <p><span class="fw-bold text-secondary">👤 お客様名：</span><%= @reservation.user.name %></p>
+        <p><span class="fw-bold text-secondary">📅 日付：</span><%= @reservation.date %></p>
+        <p><span class="fw-bold text-secondary">🕐 時間：</span><%= @reservation.time.strftime("%H:%M") %></p>
+        <p><span class="fw-bold text-secondary">🪑 フロア：</span><%= @reservation.floor.name %></p>
+        <p><span class="fw-bold text-secondary">👥 人数：</span><%= @reservation.number_of_people %>名</p>
+        <p class="mb-0">
+          <span class="fw-bold text-secondary">ステータス：</span>
+          <% case @reservation.status %>
+          <% when "pending" %>
+            <span class="badge" style="background-color: #d4a574;">確認中</span>
+          <% when "approved" %>
+            <span class="badge bg-success">承認済み</span>
+          <% when "rejected" %>
+            <span class="badge bg-danger">却下</span>
+          <% end %>
+        </p>
+      </div>
+    </div>
+
+    <% if @reservation.menus.any? %>
+      <h2 class="h5 fw-bold mt-4 mb-3" style="color: #5c4033;">🍽️ 事前オーダー</h2>
+      <ul class="list-group list-group-flush">
+        <% @reservation.reservation_menus.each do |rm| %>
+          <li class="list-group-item bg-transparent"><%= rm.menu.name %> × <%= rm.quantity %>個</li>
+        <% end %>
+      </ul>
+    <% end %>
+  </div>
+
+  <div class="bg-white rounded-4 shadow p-4">
+    <h2 class="h5 fw-bold mb-3" style="color: #5c4033;">🔄 ステータス変更</h2>
+    <%= form_with model: [:admin, @reservation], method: :patch do |f| %>
+      <div class="d-flex gap-3 align-items-center">
+        <%= f.select :status, [["承認", "approved"], ["却下", "rejected"], ["保留中", "pending"]], {}, { class: "form-select w-auto" } %>
+        <%= f.submit "更新する", class: "btn text-white", style: "background-color: #5c4033;" %>
+      </div>
+    <% end %>
+  </div>
+</div>

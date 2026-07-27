@@ -23,11 +23,12 @@
 
   <div>
     <p>事前オーダー（任意）</p>
-    <% @menus.each do |menu| %>
+    <% @menus.each_with_index do |menu, index| %>
       <div>
         <%= check_box_tag "reservation[menu_ids][]", menu.id %>
         <%= menu.name %>（<%= menu.price %>円）
-        <%= number_field_tag "reservation[reservation_menus_attributes][][quantity]", 1, min: 1 %>
+        <%= hidden_field_tag "reservation[reservation_menus_attributes][#{index}][menu_id]", menu.id %>
+        <%= number_field_tag "reservation[reservation_menus_attributes][#{index}][quantity]", 1, min: 1 %>
       </div>
     <% end %>
   </div>

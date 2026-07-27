@@ -1,32 +1,47 @@
-<h1>予約一覧</h1>
-
-<%= link_to "新規予約", new_reservation_path %>
-
-<% if @reservations.empty? %>
-  <p>予約はありません</p>
-<% else %>
-  <table>
-    <thead>
-      <tr>
-        <th>日付</th>
-        <th>時間</th>
-        <th>フロア</th>
-        <th>人数</th>
-        <th>ステータス</th>
-        <th></th>
-      </tr>
-    </thead>
-    <tbody>
-      <% @reservations.each do |reservation| %>
-        <tr>
-          <td><%= reservation.date %></td>
-          <td><%= reservation.time.strftime("%H:%M") %></td>
-          <td><%= reservation.floor.name %></td>
-          <td><%= reservation.number_of_people %>名</td>
-          <td><%= reservation.status %></td>
-          <td><%= link_to "詳細", reservation_path(reservation) %></td>
-        </tr>
-      <% end %>
-    </tbody>
-  </table>
-<% end %>
+<div class="col-md-9 mx-auto">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 fw-bold" style="color: #5c4033;">📋 予約一覧</h1>
+    <%= link_to "＋ 新規予約", new_reservation_path, class: "btn text-white", style: "background-color: #5c4033;" %>
+  </div>
+  <div class="bg-white rounded-4 shadow p-4">
+    <% if @reservations.empty? %>
+      <p class="text-center text-muted py-5">予約はありません</p>
+    <% else %>
+      <table class="table table-hover align-middle mb-0">
+        <thead>
+          <tr class="text-muted small">
+            <th>日付</th>
+            <th>時間</th>
+            <th>フロア</th>
+            <th>人数</th>
+            <th>ステータス</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          <% @reservations.each do |reservation| %>
+            <tr>
+              <td><%= reservation.date %></td>
+              <td><%= reservation.time.strftime("%H:%M") %></td>
+              <td><%= reservation.floor.name %></td>
+              <td><%= reservation.number_of_people %>名</td>
+              <td>
+                <% case reservation.status %>
+                <% when "pending" %>
+                  <span class="badge" style="background-color: #d4a574;">確認中</span>
+                <% when "approved" %>
+                  <span class="badge bg-success">承認済み</span>
+                <% when "rejected" %>
+                  <span class="badge bg-danger">却下</span>
+                <% end %>
+              </td>
+              <td>
+                <%= link_to "詳細", reservation_path(reservation), class: "btn btn-sm btn-outline-secondary" %>
+              </td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    <% end %>
+  </div>
+</div>
